@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<!-- Signature: OSM -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cipher Gazette</title>
+<meta name="claude:search" content="A competitive daily cryptogram game styled like a vintage newspaper. Easy, Medium, Hard and a Sunday Special edition each hold a new riddle or fun fact; players decode it, earn points and newsroom ranks, keep streaks, use tiered hints, read the story behind the puzzle and climb daily, weekly and all-time standings, alone or in a friends group. Similar in spirit to Wordle-style daily puzzles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8e2d0">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap">
+<style>
+:root{--paper:#e8e2d0;--ink:#1b1a17;--muted:#6b6455;--blue:#25476a;--red:#9c2a2a;--hi:#f3d86b;--key:#d9d2bd;
+--serif:"IM Fell English",Georgia,"Times New Roman",serif;--type:"Special Elite","Courier New",monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#181a1c;--ink:#e2dccb;--muted:#9a9382;--blue:#8fb4dc;--red:#e08a85;--hi:#5a4c12;--key:#2a2d30;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#181a1c;--ink:#e2dccb;--muted:#9a9382;--blue:#8fb4dc;--red:#e08a85;--hi:#5a4c12;--key:#2a2d30;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--paper)}
+html.lg{font-size:118%}
+html.hc{--muted:var(--ink)}
+html.hc .g,html.hc .lvl,html.hc .row button{border-width:3px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.05rem;line-height:1.5}
+main{max-width:34rem;margin:0 auto;padding:1rem 1rem 2rem}
+header{text-align:center;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:.5rem 0 .6rem}
+.dateline{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+h1{margin:.1rem 0 0;font-size:clamp(2rem,9vw,2.9rem);font-weight:400;line-height:1.05}
+.sub{font-style:italic;color:var(--muted);font-size:.95rem}
+button,input,select{font:inherit;color:var(--ink)}
+button{cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details{margin:.7rem 0;font-size:.95rem}
+summary{cursor:pointer;color:var(--blue)}
+details ul{margin:.4rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.fld{display:flex;gap:.5rem;align-items:center;margin:.4rem 0}
+.fld label{min-width:5.5rem}
+input,select{background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:.35rem .5rem;min-width:0}
+input[type=text]{flex:1}
+.stats{display:flex;gap:1.4rem;font-family:var(--type);font-size:.95rem;margin:.8rem 0 .4rem}
+.stats b{font-weight:400;color:var(--blue)}
+.lvl{display:block;width:100%;text-align:left;padding:.8rem 1rem;margin:.7rem 0;border:1px solid var(--ink);border-radius:4px;background:transparent}
+.lvl:active{background:var(--hi)}
+.lvl.done{border:3px double var(--ink)}
+.lvl h3{margin:0;font-size:1.5rem;font-weight:400}
+.lvl p{margin:.1rem 0 0;font-size:.9rem;color:var(--muted)}
+.lvl .st{font-family:var(--type);font-size:.85rem;color:var(--blue);margin-top:.3rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin:.7rem 0 .2rem}
+.link{background:none;border:none;padding:.3rem 0;color:var(--blue);font-size:1rem}
+.bar{display:flex;gap:1.2rem;font-family:var(--type);font-size:.9rem;margin:.2rem 0 .8rem}
+.bar b{font-weight:400;color:var(--blue)}
+#board{padding:.6rem .2rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.w{display:inline-flex;margin:0 .6rem .8rem 0;white-space:nowrap}
+.c{display:inline-flex;flex-direction:column;align-items:center;width:1.7rem;margin:0 1px;cursor:pointer;border-radius:3px;user-select:none;-webkit-tap-highlight-color:transparent}
+.g{width:100%;height:2rem;line-height:2rem;text-align:center;font-family:var(--type);font-size:1.3rem;color:var(--blue);border-bottom:2px solid var(--ink)}
+.k{font-family:var(--type);font-size:.72rem;color:var(--muted);margin-top:2px}
+.c.sel{background:var(--hi)}
+.c.lock .g{color:var(--red)}
+.c.gv .g{color:var(--ink)}
+.c.bad{outline:2px solid var(--red)}
+.p{align-self:flex-start;font-family:var(--type);font-size:1.3rem;line-height:2rem}
+#msg{min-height:1.6rem;margin:.6rem 0;font-style:italic;color:var(--muted);font-size:.95rem}
+#kb{display:flex;flex-direction:column;gap:5px;margin:.4rem 0 .8rem}
+.row{display:flex;gap:4px;justify-content:center}
+.row button{flex:1;min-width:0;max-width:2.6rem;height:2.7rem;border:1px solid var(--ink);background:var(--key);border-radius:4px;font-family:var(--type);font-size:1.05rem;padding:0}
+.row button:active{background:var(--hi)}
+.btn{padding:.5rem .8rem;border:1px solid var(--ink);background:transparent;border-radius:4px;margin:.2rem .2rem 0}
+.btn:active,.btn.on{background:var(--hi)}
+.btn:disabled{opacity:.45;cursor:default}
+#win{margin:.8rem 0;padding:1rem;border:3px double var(--ink);text-align:center}
+#win h2{margin:0 0 .4rem;font-size:1.8rem;font-weight:400}
+.q{font-size:1.2rem;margin:.3rem 0}
+.by{font-style:italic;color:var(--muted);margin:0 0 .6rem}
+.story{font-size:.95rem;margin:.4rem 0 .8rem;text-align:left}
+.rank{font-size:1.25rem;color:var(--blue);margin:.2rem 0}
+#fb{width:100%;margin-top:.6rem;font-family:var(--type);background:var(--paper);color:var(--ink);border:1px solid var(--ink);height:6rem}
+.tabs{margin:.6rem 0}
+#lb{list-style:none;margin:.4rem 0;padding:0;font-family:var(--type)}
+#lb li{display:flex;gap:.7rem;padding:.35rem .2rem;border-bottom:1px dotted var(--muted)}
+#lb li.me{background:var(--hi)}
+#lb .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb .r{width:2rem;color:var(--muted)}
+footer{margin-top:1.5rem;text-align:center;font-size:.85rem;color:var(--muted);border-top:1px solid var(--ink);padding-top:.5rem}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);transition:opacity .6s ease;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#splash.out{opacity:0;pointer-events:none}
+#splash .sig{display:flex;font-family:var(--type);font-size:clamp(4rem,26vw,7rem);letter-spacing:.08em;line-height:1;color:var(--blue)}
+#splash .sig span{display:inline-block;opacity:0;transform:translateY(.4em) scale(1.6);animation:stamp .5s cubic-bezier(.2,.9,.3,1) forwards}
+#splash .sig span:nth-child(2){animation-delay:.25s}
+#splash .sig span:nth-child(3){animation-delay:.5s}
+#splash .rule{height:3px;background:var(--ink);width:0;margin-top:.6rem;animation:draw .7s .9s ease forwards}
+#splash .tag{margin-top:.8rem;font-style:italic;color:var(--muted);opacity:0;animation:fade .6s 1.3s forwards}
+@keyframes stamp{60%{opacity:1;transform:translateY(0) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes draw{to{width:min(70vw,16rem)}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash .sig span{animation:none;opacity:1;transform:none}#splash .rule{animation:none;width:min(70vw,16rem)}#splash .tag{animation:none;opacity:1}#splash{transition:none}}
+.fact{margin:.8rem 0;padding:.6rem .8rem;border-left:4px solid var(--blue);font-size:.95rem}
+.fact .link{font-size:.9rem;padding:0 0 0 .4rem}
+#help{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.hbox{background:var(--paper);border:3px double var(--ink);border-radius:4px;max-width:26rem;width:100%;padding:1.2rem;text-align:center}
+.hbox h2{margin:0 0 .6rem;font-size:1.6rem;font-weight:400}
+#hx{margin:.6rem 0;min-height:3.6rem;display:flex;justify-content:center}
+#hx .w{margin:0}
+.hnav{display:flex;align-items:center;justify-content:space-between;margin-top:.8rem;font-family:var(--type);color:var(--muted)}
+.c{transition:background .18s ease}
+.g{transition:color .2s ease}
+.g.pop{animation:pop .24s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
+.screen{animation:slidein .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lvl{animation:slidein .45s cubic-bezier(.2,.8,.2,1) both}
+.lvl:nth-child(2){animation-delay:.06s}.lvl:nth-child(3){animation-delay:.12s}.lvl:nth-child(4){animation-delay:.18s}
+.lvl,.btn,.row button{transition:background .15s ease,transform .12s ease}
+.lvl:active,.btn:active,.row button:active{transform:scale(.96)}
+#win:not([hidden]){animation:stampin .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes stampin{from{opacity:0;transform:scale(1.14) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.c.wave .g{animation:wave .55s ease both;animation-delay:calc(var(--i)*22ms)}
+@keyframes wave{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.screen,.lvl,#win,.g.pop,.c.wave .g{animation:none!important}.c,.g,.lvl,.btn,.row button{transition:none!important}}
+html,body{-webkit-touch-callout:none}
+body{user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+main{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
+#help{padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+#quit{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+.lvl .hn{font-style:italic;color:var(--ink);margin:.25rem 0 .15rem;font-size:.95rem}
+#clue{color:var(--ink);font-size:1rem;margin:.2rem 0 .7rem;padding-left:.7rem;border-left:3px solid var(--blue)}
+@media (max-width:380px){.c{width:1.5rem}.g{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="sig"><span>O</span><span>S</span><span>M</span></div><div class="rule"></div><div class="tag">presents Cipher Gazette</div></div>
+<main>
+<header>
+  <div class="dateline"><span id="date"></span><span id="no"></span></div>
+  <h1>Cipher Gazette</h1>
+  <div class="sub">One puzzle, one code, every morning</div>
+</header>
+
+<section id="menu" class="screen">
+  <details>
+    <summary>How to play</summary>
+    <ul>
+      <li>Each puzzle is a riddle or a fun fact with every letter swapped for another.</li>
+      <li>Tap a coded letter, then type your guess. Every instance of that letter fills in.</li>
+      <li>One coded letter always means the same real letter, and no letter stands for itself.</li>
+      <li>Points reward speed and punish hints. Solve any edition to keep your streak alive.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Profile and settings</summary>
+    <div class="fld"><label for="nm">Name</label><input type="text" id="nm" maxlength="16" placeholder="Shown on standings" autocomplete="off"></div>
+    <div class="fld"><label for="gp">Group code</label><input type="text" id="gp" maxlength="20" placeholder="Share with friends" autocomplete="off"></div>
+    <div class="fld"><label><input type="checkbox" id="o1"> Typewriter sound and vibration</label></div>
+    <div class="fld"><label><input type="checkbox" id="o2"> Larger text</label></div>
+    <div class="fld"><label><input type="checkbox" id="o3"> High contrast</label></div>
+  </details>
+  <div class="fact"><b>Did you know?</b> <span id="fact"></span> <button class="link" id="nextfact" type="button">Another fact</button></div>
+  <button class="btn" id="showhelp" type="button">How to play (1 minute)</button>
+  <div class="stats"><span>Streak <b id="s1">0</b></span><span>Solved <b id="s2">0</b></span><span>Points <b id="s3">0</b></span></div>
+  <div class="fld"><label for="arch">Edition of</label><select id="arch"></select></div>
+  <div id="lvls"></div>
+  <button class="btn" id="tostand" type="button">Standings</button>
+  <p class="sub" id="note" style="margin-top:1rem">A fresh set of quotes arrives at midnight.</p>
+</section>
+
+<section id="stand" hidden>
+  <div class="top"><button class="link" id="back3" type="button">← Menu</button><span>Standings</span></div>
+  <div class="tabs" id="ptabs"></div>
+  <div class="tabs" id="stabs"></div>
+  <ol id="lb"></ol>
+  <p class="sub" id="sn"></p>
+</section>
+
+<section id="game" hidden>
+  <div class="top"><button class="link" id="back" type="button">← Menu</button><span id="lname"></span></div>
+  <div class="bar"><span>Time <b id="time">0:00</b></span><span>Hints left <b id="hints">0</b></span></div>
+  <p class="sub" id="clue" hidden></p>
+  <section id="board" aria-label="Cryptogram"></section>
+  <p id="msg" role="status"></p>
+  <section id="win" hidden>
+    <h2>Solved</h2>
+    <p class="q" id="wq"></p>
+    <p class="by" id="wa"></p>
+    <p class="story" id="ws"></p>
+    <p class="rank" id="rk"></p>
+    <p id="res"></p>
+    <button class="btn" id="share" type="button">Share result</button>
+    <button class="btn" id="back2" type="button">Back to menu</button>
+    <textarea id="fb" readonly hidden></textarea>
+  </section>
+  <div id="kb"></div>
+  <div>
+    <button class="btn" id="h1" type="button">Check mistakes (1)</button>
+    <button class="btn" id="h2" type="button">Common letter (1)</button>
+    <button class="btn" id="h3" type="button">Reveal a word (2)</button>
+  </div>
+</section>
+<div id="help" role="dialog" aria-modal="true" aria-label="How to play" hidden>
+  <div class="hbox">
+    <h2 id="ht"></h2>
+    <div id="hx"></div>
+    <p id="hp"></p>
+    <div class="hnav"><button class="btn" id="hb" type="button">Back</button><span id="hc"></span><button class="btn" id="hn" type="button">Next</button></div>
+  </div>
+</div>
+<div id="quit" role="dialog" aria-modal="true" aria-label="Quit game" hidden>
+  <div class="hbox"><h2>Quit the game?</h2><p>Your progress is saved.</p>
+    <div class="hnav"><button class="btn" id="qs" type="button">Stay</button><button class="btn" id="qq" type="button">Quit</button></div>
+  </div>
+</div>
+<footer>Crafted by OSM</footer>
+</main>
+<script>
+// Signature: OSM
+(function(){
+var $=function(i){return document.getElementById(i)};
+(function(){var sp=$("splash");function off(){sp.classList.add("out");setTimeout(function(){sp.hidden=true},700)}sp.addEventListener("click",off);setTimeout(off,2600)})();
+var E={id:"easy",name:"Easy",given:6,hints:4,punct:true,base:100,desc:"Short fun facts, six letters given, four hints",Q:[
+["Honey never spoils.","Fun fact","Sealed honey can last for thousands of years, because it holds very little water and is acidic.","A golden food made by bees can stay good for thousands of years."],
+["Octopuses have three hearts.","Fun fact","Two hearts pump blood through the gills, and the third sends it around the rest of the body.","This clever sea creature has more hearts than you do."],
+["Bananas are berries, but strawberries are not.","Fun fact","Botanically, a berry grows from a single flower with one ovary, which fits bananas and not strawberries.","Botanists say one yellow fruit counts as a berry while a red summer fruit does not."],
+["A day on Venus is longer than its year.","Fun fact","Venus spins once in about 243 Earth days but circles the Sun in about 225.","A planet next door to Earth spins so slowly that its day outlasts its year."],
+["Wombats make cube-shaped droppings.","Fun fact","Their intestines stretch unevenly, which shapes the droppings into cubes.","A burrowing animal from Australia leaves an unusually shaped trail behind it."]]};
+var M={id:"medium",name:"Medium",given:4,hints:3,punct:true,base:250,desc:"Riddles, four letters given, three hints",Q:[
+["What has keys but cannot open locks?","Classic riddle","Answer: a piano.","The keys in this riddle are the kind you press, not the kind you turn."],
+["What gets wetter the more it dries?","Classic riddle","Answer: a towel.","Think of something in the bathroom that does its job by soaking up water."],
+["I speak without a mouth and hear without ears. What am I?","Classic riddle","Answer: an echo.","Shout across a canyon and listen for what comes back."],
+["The more you take, the more you leave behind. What am I?","Classic riddle","Answer: footsteps.","Think of what you leave on a sandy beach as you walk along it."],
+["What has hands but cannot clap?","Classic riddle","Answer: a clock.","This object on the wall has hands, but they only ever point."]]};
+var H={id:"hard",name:"Hard",given:2,hints:2,punct:false,base:400,desc:"Long facts, two letters given, two hints, no punctuation",Q:[
+["A group of flamingos is called a flamboyance, and the birds are born with grey feathers that turn pink from the food they eat.","Fun fact","Flamingos get their pink colour from pigments in the algae and small animals they eat.","These long-legged wading birds have a showy group name, and their colour comes from their diet."],
+["The Eiffel Tower can grow about fifteen centimetres taller in summer because the heat makes its iron expand.","Fun fact","Hot weather expands the metal, so the tower stands a little taller on a warm day.","A famous iron tower in Paris changes its height with the weather."],
+["Oxford University is older than the Aztec Empire, since teaching began there around the year 1096 and Tenochtitlan was founded in 1325.","Fun fact","Teaching at Oxford is recorded from 1096, while the Aztec capital was founded in 1325.","An English university and a Mexican empire are being compared by age."]]};
+var S={id:"sunday",name:"Sunday Special",given:2,hints:3,punct:true,base:800,desc:"The big Sunday riddle, two letters given, three hints",Q:[
+["What walks on four legs in the morning, two legs at noon, and three legs in the evening?","Classic riddle","Answer: a human being, who crawls as a baby, walks upright, and leans on a cane in old age. This is the riddle of the Sphinx from Greek myth.","A monster in Greek myth asked this riddle about the stages of a human life."],
+["I have cities but no houses, mountains but no trees, and water but no fish. What am I?","Classic riddle","Answer: a map.","You might fold this paper and use it to find your way."],
+["I am taken from a mine and shut up in a wooden case, from which I am never released, and yet I am used by almost everybody. What am I?","Classic riddle","Answer: pencil lead, which is graphite dug from the ground and sealed inside wood.","Think of a writing tool in your desk drawer and what hides inside its wood."]]};
+function levelsFor(day){var a=[E,M,H];if((day+4)%7===0)a.push(S);return a}
+
+var now=new Date(),dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+var issue=Math.max(1,dayNum-20796),offset=0,viewDay=dayNum,levels=levelsFor(dayNum);
+$("date").textContent=now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+$("no").textContent="No. "+issue;
+var URL_="https://claude.ai/artifact/93q2F7b7AWNTnMCVUa9pJA";
+
+var mem={};
+function sget(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}}
+function sset(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var stats=sget("dc:stats")||{last:0,streak:0,solved:0,pts:0};
+var done=sget("dc:done2")||{};
+// OSM: optional backend, falls back to local play when absent
+var srv=false,token=null;
+var myId=sget("dc:uid");
+if(!myId){myId=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)),function(b){return("0"+b.toString(16)).slice(-2)}).join("");sset("dc:uid",myId)}
+function api(path,body){
+  var o=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{};
+  return fetch("api/"+path,o).then(function(r){return r.json()});
+}
+try{api("ping").then(function(j){if(j&&j.ok)srv=true}).catch(function(){})}catch(e){}
+function startRemote(){
+  api("start",{uid:myId,day:viewDay,level:lvl.id}).then(function(j){if(j&&j.token)token=j.token}).catch(function(){});
+}
+function postSolve(localPts){
+  if(!token)return;
+  api("solve",{token:token,answer:pz[0],used:used,name:set.name,grp:set.grp}).then(function(j){
+    if(j&&j.ok){
+      $("res").textContent=$("res").textContent.replace(/\d+ points$/,j.pts+" points");
+      stats.pts+=j.pts-localPts;sset("dc:stats",stats);
+    }
+  }).catch(function(){});
+}
+function loadSrvStand(){
+  var lb=$("lb");$("sn").textContent="Loading standings";
+  api("standings?period="+per+"&scope="+scope+"&grp="+encodeURIComponent(set.grp||"")+"&uid="+myId).then(function(j){
+    lb.innerHTML="";var list=(j&&j.rows)||[];
+    list.forEach(function(r,i){
+      var li=document.createElement("li");if(r.me)li.className="me";
+      var a=document.createElement("span");a.className="r";a.textContent=(i+1)+".";
+      var n=document.createElement("span");n.className="n";n.textContent=r.name;
+      var p=document.createElement("span");p.textContent=r.pts;
+      li.appendChild(a);li.appendChild(n);li.appendChild(p);lb.appendChild(li);
+    });
+    $("sn").textContent=list.length?"Top 20 players for this period.":(scope==="grp"&&!set.grp?"Add a group code in Profile and settings to compete with friends.":"No scores yet. Solve an edition to take the first spot.");
+  }).catch(function(){$("sn").textContent="Standings are unavailable right now."});
+}
+var set=sget("dc:set")||{snd:true,lg:false,hc:false,name:"",grp:""};
+function applySet(){document.documentElement.classList.toggle("lg",!!set.lg);document.documentElement.classList.toggle("hc",!!set.hc)}
+applySet();
+$("nm").value=set.name;$("gp").value=set.grp;$("o1").checked=set.snd;$("o2").checked=set.lg;$("o3").checked=set.hc;
+["o1","o2","o3"].forEach(function(id,i){$(id).addEventListener("change",function(){set[["snd","lg","hc"][i]]=this.checked;sset("dc:set",set);applySet()})});
+function saveProfile(){set.name=$("nm").value.trim().slice(0,16);set.grp=$("gp").value.trim().toLowerCase().slice(0,20);sset("dc:set",set);syncProfile()}
+$("nm").addEventListener("change",saveProfile);$("gp").addEventListener("change",saveProfile);
+
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function rankOf(h){return h===0?"Editor-in-chief":h===1?"Columnist":"Cub reporter"}
+
+var sel0=$("arch");
+for(var o=0;o<8;o++){var op=document.createElement("option");op.value=o;op.textContent=o===0?"Today":o===1?"Yesterday":o+" days ago";sel0.appendChild(op)}
+sel0.addEventListener("change",function(){offset=+this.value;renderMenu()});
+
+function renderMenu(){
+  viewDay=dayNum-offset;levels=levelsFor(viewDay);
+  var cur=stats.last>=dayNum-1?stats.streak:0;
+  $("s1").textContent=cur;$("s2").textContent=stats.solved;$("s3").textContent=stats.pts;
+  $("note").textContent=offset?"Past editions are practice: they keep your streak and the standings untouched.":"A fresh set of quotes arrives at midnight.";
+  var box=$("lvls");box.innerHTML="";
+  levels.forEach(function(L,i){
+    var b=document.createElement("button");b.type="button";b.className="lvl";
+    var d=(done[viewDay]||{})[L.id];if(d)b.classList.add("done");
+    var h=document.createElement("h3");h.textContent=L.name;
+    // OSM: hint sentence under each edition
+    var q=L.Q[(L.id==="sunday"?Math.floor(viewDay/7):viewDay)%L.Q.length];
+    var hn=document.createElement("p");hn.className="hn";hn.textContent="Hint: "+q[3];
+    var p=document.createElement("p");p.textContent=L.desc;
+    var s=document.createElement("div");s.className="st";
+    s.textContent=d?"Solved in "+fmt(d.secs)+", "+rankOf(d.used)+(offset?"":", "+d.pts+" points"):((sget("dc:prog2")||{})[viewDay+":"+L.id]?"Resume where you left off":(offset?"Play for practice":"Play today’s edition"));
+    b.appendChild(h);b.appendChild(hn);b.appendChild(p);b.appendChild(s);
+    b.addEventListener("click",function(){startGame(i)});
+    box.appendChild(b);
+  });
+}
+
+function seeded(s){var a=s>>>0;return function(){a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(arr,rnd){for(var i=arr.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
+
+var ctx=null;
+function click(freq){
+  if(!set.snd)return;
+  try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="square";o.frequency.value=freq||(170+Math.random()*50);g.gain.value=.04;
+    o.connect(g);g.connect(ctx.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.06);o.stop(ctx.currentTime+.07);
+  }catch(e){}
+}
+
+var board=$("board"),cells,keys,words,dec,guess,locked,given,badSet,sel,hintsLeft,used,t0,tm,fin,lvl,pz;
+var $time=$("time"),$msg=$("msg");
+
+function startGame(i){
+  lvl=levels[i];
+  pz=lvl.Q[(lvl.id==="sunday"?Math.floor(viewDay/7):viewDay)%lvl.Q.length];
+  var text=pz[0].toUpperCase();
+  var rnd=seeded(viewDay*7919+i*101+13),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),P;
+  do{P=shuffle(A.slice(),rnd)}while(P.some(function(c,n){return c===A[n]}));
+  var enc={};dec={};A.forEach(function(c,n){enc[c]=P[n];dec[P[n]]=c});
+  cells=[];keys=[];words=[];guess={};locked={};given={};badSet=[];used=0;hintsLeft=lvl.hints;t0=null;base=0;token=null;fin=false;
+  clearInterval(tm);$time.textContent="0:00";$msg.textContent="";
+  $("win").hidden=true;$("fb").hidden=true;$("share").textContent="Share result";$("clue").textContent="Hint: "+pz[3];$("clue").hidden=false;
+  board.innerHTML="";
+  text.split(" ").forEach(function(word){
+    var w=document.createElement("span");w.className="w";var wk=[];
+    word.split("").forEach(function(ch){
+      if(/[A-Z]/.test(ch)){
+        var k=enc[ch],c=document.createElement("div"),g=document.createElement("div"),kk=document.createElement("div");
+        c.className="c";c.dataset.k=k;g.className="g";kk.className="k";kk.textContent=k;
+        c.appendChild(g);c.appendChild(kk);
+        c.addEventListener("click",function(){select(k)});
+        w.appendChild(c);cells.push(c);wk.push(k);
+        if(keys.indexOf(k)<0)keys.push(k);
+      }else if(lvl.punct||/[0-9]/.test(ch)){
+        var p=document.createElement("span");p.className="p";p.textContent=ch;w.appendChild(p);
+      }
+    });
+    if(w.childNodes.length){board.appendChild(w);words.push(wk)}
+  });
+  shuffle(keys.slice(),rnd).slice(0,lvl.given).forEach(function(k){guess[k]=dec[k];locked[k]=true;given[k]=true});
+  sel=keys.filter(function(k){return !given[k]})[0]||keys[0];
+  var pr=(sget("dc:prog2")||{})[viewDay+":"+lvl.id];
+  if(pr&&pr.q===pz[0]){
+    guess=pr.guess||guess;locked=pr.locked||locked;used=pr.used||0;token=pr.token||null;
+    hintsLeft=pr.left!==undefined?pr.left:hintsLeft;base=pr.secs||0;$time.textContent=fmt(base);
+    sel=keys.filter(function(k){return !guess[k]})[0]||keys[0];
+  }
+  $("lname").textContent=lvl.name+(offset?" (practice)":"");
+  show("game");pushNav();
+  refresh();
+}
+
+// OSM: progress saving
+var base=0;
+function startT(){if(t0)return;t0=Date.now()-base*1000;if(srv&&!token&&!offset)startRemote();tm=setInterval(function(){$time.textContent=fmt(Math.floor((Date.now()-t0)/1000))},500)}
+function save(){
+  if(fin||!lvl||(!t0&&!base))return;
+  var p=sget("dc:prog2")||{};
+  p[viewDay+":"+lvl.id]={q:pz[0],token:token,guess:guess,locked:locked,used:used,left:hintsLeft,secs:t0?Math.floor((Date.now()-t0)/1000):base};
+  Object.keys(p).forEach(function(k){if(+k.split(":")[0]<dayNum-20)delete p[k]});
+  sset("dc:prog2",p);
+}
+function refresh(){
+  save();
+  cells.forEach(function(c){
+    var k=c.dataset.k;
+    var gt=guess[k]||"",ge=c.firstChild;if(ge.textContent!==gt){ge.textContent=gt;if(gt){ge.classList.remove("pop");void ge.offsetWidth;ge.classList.add("pop")}}
+    c.classList.toggle("sel",!fin&&k===sel);
+    c.classList.toggle("lock",!!locked[k]);
+    c.classList.toggle("gv",!!given[k]);
+    c.classList.toggle("bad",badSet.indexOf(k)>=0);
+  });
+  $("hints").textContent=hintsLeft;
+  $("h1").disabled=$("h2").disabled=fin||hintsLeft<1;
+  $("h3").disabled=fin||hintsLeft<2;
+  var full=keys.every(function(k){return guess[k]});
+  if(full&&keys.every(function(k){return guess[k]===dec[k]}))return win();
+  $msg.textContent=full?"Every letter is filled, but something is off. Try Check mistakes.":"";
+}
+function select(k){if(fin)return;startT();sel=k;refresh()}
+function press(ch){
+  if(fin||!sel||locked[sel])return;
+  startT();click();
+  if(ch===""){delete guess[sel]}
+  else{
+    Object.keys(guess).forEach(function(k){if(guess[k]===ch&&!locked[k])delete guess[k]});
+    guess[sel]=ch;
+    var i=keys.indexOf(sel);
+    for(var s=1;s<keys.length;s++){var n=keys[(i+s)%keys.length];if(!guess[n]){sel=n;break}}
+  }
+  refresh();
+}
+function move(d){if(fin)return;var i=keys.indexOf(sel);sel=keys[(i+d+keys.length)%keys.length];refresh()}
+
+function reveal(k){Object.keys(guess).forEach(function(o){if(guess[o]===dec[k]&&!locked[o])delete guess[o]});guess[k]=dec[k];locked[k]=true}
+function spend(c){if(fin||hintsLeft<c)return false;startT();hintsLeft-=c;used+=c;return true}
+function wrongKeys(){return keys.filter(function(k){return guess[k]!==dec[k]})}
+$("h1").addEventListener("click",function(){
+  var bad=keys.filter(function(k){return guess[k]&&guess[k]!==dec[k]});
+  if(!bad.length){$msg.textContent="No mistakes so far.";return}
+  if(!spend(1))return;
+  badSet=bad;refresh();
+  setTimeout(function(){badSet=[];refresh()},2500);
+});
+$("h2").addEventListener("click",function(){
+  var w=wrongKeys();if(!w.length)return;
+  var cnt={};cells.forEach(function(c){cnt[c.dataset.k]=(cnt[c.dataset.k]||0)+1});
+  w.sort(function(a,b){return cnt[b]-cnt[a]});
+  if(!spend(1))return;
+  reveal(w[0]);sel=w[0];refresh();
+});
+$("h3").addEventListener("click",function(){
+  var best=-1,bc=0;
+  words.forEach(function(wk,i){var n=wk.filter(function(k){return guess[k]!==dec[k]}).length;if(n>bc){bc=n;best=i}});
+  if(best<0||!spend(2))return;
+  words[best].forEach(function(k){reveal(k)});refresh();
+});
+
+var db=null,uid=null,rows=[],per="today",scope="all";
+function submitScore(L,pts){
+  if(!db||!uid||offset)return;
+  var ref=db.collection("scores").doc(uid);
+  ref.get().then(function(snap){
+    var d=snap.exists?Object.assign({},snap.data()):{d:{},all:0};
+    d.d=Object.assign({},d.d);
+    var day=d.d[dayNum]=Object.assign({},d.d[dayNum]);
+    if(day[L.id]!==undefined)return;
+    day[L.id]=pts;d.all=(d.all||0)+pts;
+    Object.keys(d.d).forEach(function(k){if(+k<dayNum-13)delete d.d[k]});
+    d.uid=uid;d.name=set.name||"Anonymous";d.grp=set.grp||"";d.streak=stats.streak;
+    return ref.set(d);
+  }).catch(function(){});
+}
+function syncProfile(){
+  if(srv){api("profile",{uid:myId,name:set.name,grp:set.grp}).catch(function(){})}
+  if(!db||!uid)return;
+  var ref=db.collection("scores").doc(uid);
+  ref.get().then(function(snap){
+    if(!snap.exists)return;
+    var d=Object.assign({},snap.data());d.name=set.name||"Anonymous";d.grp=set.grp||"";
+    return ref.set(d);
+  }).catch(function(){});
+}
+
+function win(){
+  fin=true;clearInterval(tm);click(660);
+  try{var pg=sget("dc:prog2")||{};delete pg[viewDay+":"+lvl.id];sset("dc:prog2",pg)}catch(e){}
+  var secs=t0?Math.floor((Date.now()-t0)/1000):0;
+  $time.textContent=fmt(secs);$msg.textContent="";
+  cells.forEach(function(c,i){c.classList.remove("sel");c.style.setProperty("--i",i);c.classList.add("wave")});
+  $("h1").disabled=$("h2").disabled=$("h3").disabled=true;
+  var pts=Math.max(10,lvl.base+Math.max(0,300-secs)-used*40),rank=rankOf(used);
+  $("wq").textContent=pz[0];
+  $("wa").textContent="— "+pz[1];
+  $("ws").textContent=pz[2];
+  $("rk").textContent="Rank: "+rank;
+  var line=lvl.name+" solved in "+fmt(secs)+(used?", "+used+" hint"+(used>1?"s":""):", no hints");
+  var dd=done[viewDay]=done[viewDay]||{};
+  if(!dd[lvl.id]){
+    dd[lvl.id]={secs:secs,used:used,pts:pts};
+    Object.keys(done).forEach(function(k){if(+k<dayNum-20)delete done[k]});
+    sset("dc:done2",done);
+    if(!offset){
+      if(stats.last!==dayNum){stats.streak=(stats.last===dayNum-1)?stats.streak+1:1;stats.last=dayNum}
+      stats.solved++;stats.pts+=pts;sset("dc:stats",stats);
+      if(srv){postSolve(pts)}else submitScore(lvl,pts);
+    }
+  }
+  $("res").textContent=line+(offset?" (practice)":", "+pts+" points");
+  var share="Cipher Gazette No. "+issue+"\n"+line+"\n"+(offset?"Practice edition":pts+" points, streak "+stats.streak)+"\nRank: "+rank+"\n"+URL_;
+  var fb=$("fb");
+  $("share").onclick=function(){
+    var b=this;
+    function fallback(){fb.hidden=false;fb.value=share;fb.focus();fb.select();b.textContent="Select and copy above"}
+    function clip(){
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(share).then(function(){b.textContent="Copied"},fallback)}
+        else fallback();
+      }catch(e){fallback()}
+    }
+    try{
+      if(navigator.share){navigator.share({text:share}).catch(clip)}else clip();
+    }catch(e){clip()}
+  };
+  $("win").hidden=false;
+  $("win").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function show(id){["menu","game","stand"].forEach(function(s){var e=$(s);e.hidden=s!==id;e.classList.remove("screen")});var t=$(id);void t.offsetWidth;t.classList.add("screen");window.scrollTo(0,0)}
+function toMenu(){pauseT();wasRun=false;clearInterval(tm);renderMenu();show("menu")}
+$("back").addEventListener("click",goMenu);$("back2").addEventListener("click",goMenu);$("back3").addEventListener("click",goMenu);
+$("tostand").addEventListener("click",function(){renderStand();show("stand");pushNav()});
+
+function tabs(box,list,cur,fn){
+  box.innerHTML="";
+  list.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="btn"+(t[0]===cur?" on":"");b.textContent=t[1];b.addEventListener("click",function(){fn(t[0])});box.appendChild(b)});
+}
+function ptsFor(r){
+  var d=r.d||{};
+  function sum(day){var o=d[day]||{};return Object.keys(o).reduce(function(a,k){return a+o[k]},0)}
+  if(per==="all")return r.all||0;
+  if(per==="today")return sum(dayNum);
+  var t=0;for(var i=0;i<7;i++)t+=sum(dayNum-i);return t;
+}
+function renderStand(){
+  tabs($("ptabs"),[["today","Today"],["week","This week"],["all","All time"]],per,function(v){per=v;renderStand()});
+  tabs($("stabs"),[["all","Everyone"],["grp","My group"]],scope,function(v){scope=v;renderStand()});
+  var lb=$("lb");lb.innerHTML="";
+  if(srv){loadSrvStand();return}
+  if(!db){$("sn").textContent="Standings need a signed-in viewer with contributor access. Your scores stay on this device until then.";return}
+  var list=rows.filter(function(r){return scope==="all"||(set.grp&&r.grp===set.grp)})
+    .map(function(r){return{n:r.name||"Anonymous",p:ptsFor(r),me:r.uid===uid}})
+    .filter(function(r){return r.p>0}).sort(function(a,b){return b.p-a.p});
+  list.slice(0,20).forEach(function(r,i){
+    var li=document.createElement("li");if(r.me)li.className="me";
+    var a=document.createElement("span");a.className="r";a.textContent=(i+1)+".";
+    var n=document.createElement("span");n.className="n";n.textContent=r.n;
+    var p=document.createElement("span");p.textContent=r.p;
+    li.appendChild(a);li.appendChild(n);li.appendChild(p);lb.appendChild(li);
+  });
+  $("sn").textContent=list.length?(scope==="grp"?"Group: "+set.grp:"Top 20 players for this period."):(scope==="grp"&&!set.grp?"Add a group code in Profile and settings to compete with friends.":"No scores yet. Solve an edition to take the first spot.");
+}
+
+var kb=$("kb");
+["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].forEach(function(r,ri){
+  var row=document.createElement("div");row.className="row";
+  r.split("").forEach(function(ch){
+    var b=document.createElement("button");b.type="button";b.textContent=ch;
+    b.addEventListener("mousedown",function(e){e.preventDefault()});
+    b.addEventListener("click",function(){press(ch)});
+    row.appendChild(b);
+  });
+  if(ri===2){
+    var d=document.createElement("button");d.type="button";d.textContent="⌫";d.setAttribute("aria-label","Erase");
+    d.addEventListener("click",function(){press("")});row.appendChild(d);
+  }
+  kb.appendChild(row);
+});
+
+document.addEventListener("keydown",function(e){
+  if($("game").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target&&e.target.tagName;if(t==="TEXTAREA"||t==="INPUT")return;
+  if(/^[a-zA-Z]$/.test(e.key)){press(e.key.toUpperCase())}
+  else if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();press("")}
+  else if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+});
+
+// OSM: menu facts and how-to-play guide
+var FACTS=["A group of owls is called a parliament.","Sloths can hold their breath for up to 40 minutes.","A shrimp’s heart sits in its head.","Scotland’s national animal is the unicorn.","The shortest war on record, between Britain and Zanzibar in 1896, lasted under an hour.","A bolt of lightning is hotter than the surface of the Sun.","Butterflies taste with their feet.","Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.","Honeybees can learn to recognise human faces.","The first email was sent in 1971.","Mount Everest rises roughly four millimetres higher every year.","The word quarantine comes from the Italian for forty days.","Crows can remember human faces for years."];
+var fi=dayNum%FACTS.length;
+function showFact(){$("fact").textContent=FACTS[fi]}
+$("nextfact").addEventListener("click",function(){fi=(fi+1)%FACTS.length;showFact()});
+showFact();
+function cellsHtml(a){return '<div class="w">'+a.map(function(x){return '<div class="c'+(x[2]?' sel':'')+'"><div class="g">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("")+'</div>'}
+var HELP=[
+{t:"Decode the puzzle",p:"Every puzzle is a riddle or a fun fact written in code. Each letter has been swapped for a different one. Your job is to swap them back.",ex:cellsHtml([["","X"],["","Q"],["","K"]])},
+{t:"Tap, then type",p:"Tap a coded letter, the small one under each line. It turns yellow. Type what you think it is, and every matching letter fills in at once.",ex:cellsHtml([["T","X",1],["","Q"],["","K"]])},
+{t:"Start with short words",p:"A one-letter word is almost always A or I. A three-letter word is often THE or AND. The letters E and T show up most.",ex:cellsHtml([["A","P"],["N","Z"],["D","R"]])},
+{t:"Stuck? Get help",p:"The hint sentence at the top is free and points at the puzzle. Check mistakes outlines wrong letters. Common letter and Reveal a word spend hints. Fewer hints earn a better rank."},
+{t:"Solve to score",p:"Quick, hint-light solves earn the most points. Solve any edition to keep your streak, then see where you stand."}];
+var hp=0;
+function helpRender(){$("ht").textContent=HELP[hp].t;$("hp").textContent=HELP[hp].p;$("hx").innerHTML=HELP[hp].ex||"";$("hx").hidden=!HELP[hp].ex;$("hc").textContent=(hp+1)+" of "+HELP.length;$("hb").disabled=hp===0;$("hn").textContent=hp===HELP.length-1?"Got it":"Next"}
+function openHelp(){hp=0;helpRender();$("help").hidden=false;$("hn").focus()}
+function closeHelp(){$("help").hidden=true;sset("dc:seen",1)}
+$("showhelp").addEventListener("click",openHelp);
+$("hb").addEventListener("click",function(){if(hp>0){hp--;helpRender()}});
+$("hn").addEventListener("click",function(){if(hp<HELP.length-1){hp++;helpRender()}else closeHelp()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("help").hidden)closeHelp()});
+if(!sget("dc:seen"))setTimeout(openHelp,3100);
+
+// OSM: offline support and install-to-home-screen
+try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+// OSM: Android back button, pause on minimise, orientation lock
+var wasRun=false;
+function pauseT(){
+  if(ctx&&ctx.state==="running"){try{ctx.suspend()}catch(e){}}
+  if(t0&&!fin){base=Math.floor((Date.now()-t0)/1000);clearInterval(tm);t0=null;wasRun=true;save()}
+}
+function resumeT(){
+  if(ctx&&ctx.state==="suspended"){try{ctx.resume()}catch(e){}}
+  if(wasRun&&!fin&&!$("game").hidden){wasRun=false;startT()}else wasRun=false;
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)pauseT();else resumeT()});
+window.addEventListener("pagehide",pauseT);
+var pushed=false;
+function pushNav(){if(pushed)return;try{history.pushState({dc:1},"");pushed=true}catch(e){}}
+function popNav(){if(!pushed)return;pushed=false;try{history.back()}catch(e){}}
+function goMenu(){popNav();toMenu()}
+function onBack(){
+  if(!$("quit").hidden){$("quit").hidden=true;return true}
+  if(!$("help").hidden){closeHelp();return true}
+  if(!$("game").hidden||!$("stand").hidden){goMenu();return true}
+  return false;
+}
+window.addEventListener("popstate",function(){pushed=false;onBack()});
+var CapApp=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+if(CapApp){
+  CapApp.addListener("backButton",function(){if(!onBack())$("quit").hidden=false});
+  CapApp.addListener("appStateChange",function(st){if(st.isActive)resumeT();else pauseT()});
+}
+$("qs").addEventListener("click",function(){$("quit").hidden=true});
+$("qq").addEventListener("click",function(){$("quit").hidden=true;try{if(CapApp)CapApp.exitApp()}catch(e){}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("quit").hidden)$("quit").hidden=true});
+try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){})}catch(e){}
+
+renderMenu();
+
+(async function(){
+  try{
+    if(typeof claude==="undefined")return;
+    var u=await claude.use("user"),d=await claude.use("db");
+    if(!u||!d)return;
+    uid=await u.id();db=d;
+    var timer=setTimeout(function(){$("sn").textContent="Standings can’t be reached yet."},10000);
+    db.collection("scores").limit(300).onSnapshot(function(s){
+      clearTimeout(timer);
+      rows=s.docs.map(function(x){return x.data()});
+      if(!$("stand").hidden)renderStand();
+    },function(){clearTimeout(timer);$("sn").textContent="Standings are unavailable right now."});
+  }catch(e){}
+})();
+})();
+</script>
+</body>
+</html>
